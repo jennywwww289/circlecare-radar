@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CircleCare 新競品名單</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --gold:#E1BD6B; --ink:#3D4A28; --cream:#FFFAEE; --avocado:#B2C468;
+  --card:#FFFFFF; --line:#EADFC4; --muted:#5E6B4A; --gold-soft:#F6E7C1; --avo-soft:#E9EFCF;
+  --radius:18px; --shadow:0 1px 2px rgba(61,74,40,.06),0 6px 18px rgba(61,74,40,.07);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.6 "Nunito","Noto Sans TC",system-ui,sans-serif}
+a{color:var(--ink);text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:3px}
+a:hover{text-decoration-color:var(--ink)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1120px;margin:0 auto;padding:32px 20px 64px}
+header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:24px}
+h1{margin:0;font-size:clamp(26px,4vw,36px);font-weight:800;letter-spacing:.01em}
+.sub{margin:4px 0 0;color:var(--muted)}
+select{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:12px;padding:8px 12px;min-height:44px;cursor:pointer}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:20px}
+.stat{background:var(--card);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow);border-top:6px solid var(--gold)}
+.stat.adj{border-top-color:var(--avocado)}
+.stat b{display:block;font-size:32px;font-weight:800;line-height:1.1}
+.stat span{color:var(--muted);font-size:14px}
+.controls{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:12px 0;background:var(--cream)}
+.search{flex:1 1 260px;position:relative}
+.search input{width:100%;font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:999px;padding:10px 16px 10px 42px;min-height:44px}
+.search input:focus{border-color:var(--gold);outline:none}
+.search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:18px;height:18px;stroke:var(--muted)}
+.seg{display:flex;background:var(--card);border:2px solid var(--line);border-radius:999px;padding:3px}
+.seg button{font:inherit;font-weight:700;color:var(--muted);background:none;border:0;border-radius:999px;padding:8px 16px;min-height:38px;cursor:pointer;transition:background .2s,color .2s}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--cream)}
+h2{font-size:22px;font-weight:800;margin:32px 0 12px;display:flex;align-items:center;gap:10px}
+h2 .count{font-size:14px;font-weight:700;background:var(--gold-soft);border-radius:999px;padding:2px 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+.card{background:var(--card);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px}
+.card-head{display:flex;gap:12px;align-items:flex-start}
+.rank{flex:none;width:36px;height:36px;border-radius:12px;background:var(--gold);display:grid;place-items:center;font-weight:800}
+.card h3{margin:0;font-size:18px;line-height:1.35}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--avo-soft)}
+.tag.p{background:var(--gold-soft)}
+dl{margin:0;display:grid;gap:8px}
+dt{font-size:13px;font-weight:700;color:var(--muted)}
+dd{margin:0}
+.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;border-top:1px dashed var(--line);padding-top:10px;font-size:14px}
+.meta div span{display:block;font-size:12px;font-weight:700;color:var(--muted)}
+.list{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--muted);background:#FFFDF6;position:sticky;top:0}
+tr:last-child td{border-bottom:0}
+td.date{white-space:nowrap;font-variant-numeric:tabular-nums}
+.note{color:var(--muted);font-size:14px}
+.empty{padding:24px;text-align:center;color:var(--muted)}
+footer{margin-top:40px;color:var(--muted);font-size:14px}
+[hidden]{display:none!important}
+@media (max-width:640px){
+  th.hide-sm,td.hide-sm{display:none}
+  .meta{grid-template-columns:1fr 1fr}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>CircleCare 新競品名單</h1>
+      <p class="sub" id="sub"></p>
+    </div>
+    <label id="run-wrap" hidden>
+      <span class="sub" style="display:block;font-size:13px">版本</span>
+      <select id="run"></select>
+    </label>
+  </header>
+
+  <section class="stats" id="stats" aria-label="數量"></section>
+
+  <div class="controls">
+    <div class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="搜尋名稱或功能，例如：PDF、貓、腸胃" aria-label="搜尋">
+    </div>
+    <div class="seg" role="group" aria-label="分級">
+      <button data-tier="all" aria-pressed="true">全部</button>
+      <button data-tier="direct" aria-pressed="false">直接對手</button>
+      <button data-tier="adjacent" aria-pressed="false">沾到邊</button>
+    </div>
+  </div>
+
+  <section id="sec-top">
+    <h2>直接對手 前 10 家 <span class="count" id="c-top"></span></h2>
+    <div class="grid" id="top"></div>
+  </section>
+
+  <section id="sec-direct">
+    <h2>其他直接對手 <span class="count" id="c-direct"></span></h2>
+    <div class="list"><table><thead><tr><th>名稱</th><th class="hide-sm">平台</th><th>上架</th><th class="hide-sm">說明</th></tr></thead><tbody id="direct"></tbody></table></div>
+  </section>
+
+  <section id="sec-adjacent">
+    <h2>沾到邊 <span class="count" id="c-adjacent"></span></h2>
+    <div class="list"><table><thead><tr><th>名稱</th><th class="hide-sm">平台</th><th>上架</th></tr></thead><tbody id="adjacent"></tbody></table></div>
+  </section>
+
+  <section id="sec-team">
+    <h2>團隊提過的產品</h2>
+    <div class="list"><table><thead><tr><th>名稱</th><th>查到什麼</th></tr></thead><tbody id="team"></tbody></table></div>
+  </section>
+
+  <p class="empty" id="none" hidden>沒有符合的結果</p>
+
+  <footer>直接對手：飼主記錄症狀或病程，並整理成給獸醫看的摘要或報告。沾到邊：只做其中一項，或主打提醒、體重、記帳、社群。</footer>
+</div>
+
+<script>
+const RUNS = [{"date": "2026-12-12", "since": "2026-09-13", "top": [{"rank": 1, "name": "毛股長 Pawtner：毛孩健康存摺", "url": "https://play.google.com/store/apps/details?id=com.pawtner.app", "platform": "Google Play", "what": "每天兩步記精神、食慾、大小便；AI 掃血檢與藥袋", "similar": "勾選項目和時間範圍，把整理好的紀錄分享給獸醫；說明寫「紀錄散在各處、看診答不出來」，跟我們的痛點幾乎一樣", "diff": "強項是血檢數值對照；沒看到症狀摘要文字", "launch": "Google Play 2026-12-02（App Store 沒找到）", "zh": "有", "ratings": "沒查", "tier": "direct"}, {"rank": 2, "name": "寵物健康檢查：貓狗健康日記", "url": "https://apps.apple.com/tw/app/%E5%AF%B5%E7%89%A9%E5%81%A5%E5%BA%B7%E6%AA%A2%E6%9F%A5-%E8%B2%93%E7%8B%97%E5%81%A5%E5%BA%B7%E6%97%A5%E8%A8%98/id6816435543", "platform": "App Store", "what": "一鍵記便便、嘔吐、食慾；手機上的 AI 看皮膚和眼睛照片", "similar": "選期間產生看診用的一頁摘要：次數、從什麼時候開始、用過的藥", "diff": "會依規則提醒該看獸醫；有照片前後對照", "launch": "兩店 2026-11-24／11-25；版本紀錄最早 2026-10-05", "zh": "有", "ratings": "0", "tier": "direct"}, {"rank": 3, "name": "屎記", "url": "https://apps.apple.com/tw/app/%E5%B1%8E%E8%A8%98/id6836350733", "platform": "App Store", "what": "一秒記便便、尿尿、吃飯、精神、嘔吐", "similar": "選一段期間，產生一頁 PDF 給獸醫", "diff": "主打排泄和異常警示，門檻可調；資料只存手機", "launch": "台／美 2026-11-24", "zh": "有", "ratings": "1", "tier": "direct"}, {"rank": 4, "name": "腸記：毛孩腸胃病日記", "url": "https://apps.apple.com/tw/app/%E8%85%B8%E8%A8%98-%E6%AF%9B%E5%AD%A9%E8%85%B8%E8%83%83%E7%97%85%E6%97%A5%E8%A8%98/id6845086015", "platform": "App Store", "what": "慢性腸病（IBD）專用：便便評分、嘔吐、食慾、食物試驗", "similar": "開場就是「每次回診獸醫都會問這週軟便幾次」；一鍵 PDF 用 LINE 傳獸醫（付費）", "diff": "只做一種病，記錄欄位很細", "launch": "台／美 2026-12-10", "zh": "有", "ratings": "0", "tier": "direct"}, {"rank": 5, "name": "小探 Peeko－毛孩家庭照護", "url": "https://apps.apple.com/tw/app/%E5%B0%8F%E6%8E%A2-peeko-%E6%AF%9B%E5%AD%A9%E5%AE%B6%E5%BA%AD%E7%85%A7%E8%AD%B7/id6818619469", "platform": "App Store", "what": "全家共用的照顧紀錄，主打台灣家庭", "similar": "症狀日記；體重、症狀、用藥、看診整理成一頁給醫生看", "diff": "主軸是家人分工；AI 回答附就醫急迫度；有社群和急診地圖", "launch": "台／美 2026-10-13", "zh": "有", "ratings": "2", "tier": "direct"}, {"rank": 6, "name": "寵知 - 毛孩健康日誌", "url": "https://apps.apple.com/tw/app/%E5%AF%B5%E7%9F%A5-%E6%AF%9B%E5%AD%A9%E5%81%A5%E5%BA%B7%E6%97%A5%E8%AA%8C/id6808933822", "platform": "App Store", "what": "每天點幾個選項記體重、飲水、食慾、如廁，畫成趨勢", "similar": "病歷、用藥、過敏整理成一份摘要，一鍵複製給獸醫；付費版 AI 寫健康總結", "diff": "會主動提示異常趨勢", "launch": "台／美 2026-10-02", "zh": "說明是中文；商店語言只標英文", "ratings": "0", "tier": "direct"}, {"rank": 7, "name": "Oddlo 貓咪異常行為速查", "url": "https://apps.apple.com/tw/app/oddlo-%E8%B2%93%E5%92%AA%E7%95%B0%E5%B8%B8%E8%A1%8C%E7%82%BA%E9%80%9F%E6%9F%A5/id6805944419", "platform": "App Store", "what": "貓的 16 類異常行為速查，加上觀察紀錄", "similar": "症狀和觀察整理成 30／90／180 天摘要或 PDF 給獸醫", "diff": "只做貓；用提問幫飼主說清楚哪裡怪；不用 AI 判斷", "launch": "台／美 2026-09-24", "zh": "說明寫有繁中；商店語言只標英文", "ratings": "0", "tier": "direct"}, {"rank": 8, "name": "寵物健康紀錄 - Bimo", "url": "https://apps.apple.com/tw/app/%E5%AF%B5%E7%89%A9%E5%81%A5%E5%BA%B7%E7%B4%80%E9%8C%84-bimo/id6811101026", "platform": "App Store", "what": "疫苗、用藥、看診、體重、日記放一起", "similar": "「看診前」畫面列出上次看診以來的變化：體重、症狀、漏掉的藥，還能先寫要問的問題", "diff": "定位是電子健康手冊；支援鳥類", "launch": "台／美 2026-11-18", "zh": "有", "ratings": "0", "tier": "direct"}, {"rank": 9, "name": "毛孩小本本", "url": "https://apps.apple.com/tw/app/%E6%AF%9B%E5%AD%A9%E5%B0%8F%E6%9C%AC%E6%9C%AC/id6839106718", "platform": "App Store", "what": "拍剩碗估食量、說一句話就變紀錄", "similar": "看診前整理吃喝、排泄、體重和想問獸醫的問題", "diff": "強項是記錄很省力；沒看到「症狀」欄位", "launch": "Google Play 2026-12-04；App Store 2026-12-05", "zh": "有", "ratings": "0", "tier": "direct"}, {"rank": 10, "name": "毛孩記 Mofulog 寵物健康紀錄·多寵管理", "url": "https://apps.apple.com/tw/app/%E6%AF%9B%E5%AD%A9%E8%A8%98-mofulog-%E5%AF%B5%E7%89%A9%E5%81%A5%E5%BA%B7%E7%B4%80%E9%8C%84-%E5%A4%9A%E5%AF%B5%E7%AE%A1%E7%90%86/id6829362723", "platform": "App Store", "what": "全家共用的日常紀錄，含嘔吐、便便、發作", "similar": "「就診單」統計 7／14／30／90 天，整理成一頁", "diff": "明說不做 AI 症狀判斷；可傳連結讓保姆打勾", "launch": "台／美 2026-11-16", "zh": "有", "ratings": "0", "tier": "direct"}], "direct": [{"name": "Mewdical", "url": "https://play.google.com/store/apps/details?id=ai.gripintelligence.mewdical", "platform": "Google Play", "date": "2026-12-09", "note": "", "desc": "", "tier": "direct"}, {"name": "Cat Health Journal", "url": "https://play.google.com/store/apps/details?id=com.threetwooneglobal.cathealthjournal", "platform": "Google Play", "date": "2026-12-09", "note": "", "desc": "", "tier": "direct"}, {"name": "無恙 - 寵物健康紀錄", "url": "https://apps.apple.com/tw/app/%E7%84%A1%E6%81%99-%E5%AF%B5%E7%89%A9%E5%81%A5%E5%BA%B7%E7%B4%80%E9%8C%84/id6815540954", "platform": "App Store", "date": "2026-12-07", "note": "", "desc": "", "tier": "direct"}, {"name": "PetTrack: Pet Health Log", "url": "https://apps.apple.com/us/app/pettrack-pet-health-log/id6833051345", "platform": "App Store", "date": "2026-12-07", "note": "", "desc": "", "tier": "direct"}, {"name": "Pet Health Tracker - PetCare", "url": "https://play.google.com/store/apps/details?id=com.nicolo.petcarefamily", "platform": "Google Play", "date": "2026-12-05", "note": "", "desc": "", "tier": "direct"}, {"name": "Pet Health Log: Symptom Diary", "url": "https://play.google.com/store/apps/details?id=com.mony.pethealthlog", "platform": "Google Play", "date": "2026-12-04", "note": "", "desc": "", "tier": "direct"}, {"name": "Booply: Pet Health Tracker", "url": "https://apps.apple.com/us/app/booply-pet-health-tracker/id6824658509", "platform": "App Store", "date": "2026-11-30", "note": "", "desc": "", "tier": "direct"}, {"name": "Tailnest：寵物健康記錄", "url": "https://apps.apple.com/tw/app/tailnest-%E5%AF%B5%E7%89%A9%E5%81%A5%E5%BA%B7%E8%A8%98%E9%8C%84/id6823919795", "platform": "App Store", "date": "2026-11-29", "note": "", "desc": "", "tier": "direct"}, {"name": "Pativo: 寵物健康紀錄·貓狗症狀檢查", "url": "https://apps.apple.com/tw/app/pativo-%E5%AF%B5%E7%89%A9%E5%81%A5%E5%BA%B7%E7%B4%80%E9%8C%84-%E8%B2%93%E7%8B%97%E7%97%87%E7%8B%80%E6%AA%A2%E6%9F%A5/id6834477038", "platform": "App Store", "date": "2026-11-24", "note": "", "desc": "", "tier": "direct"}, {"name": "Pet Medication Tracker PawCare", "url": "https://play.google.com/store/apps/details?id=com.pawcare.petmedicationtracker.app", "platform": "Google Play", "date": "2026-11-21", "note": "", "desc": "", "tier": "direct"}, {"name": "Pawsulin：寵物用藥提醒與胰島素", "url": "https://apps.apple.com/tw/app/pawsulin-%E5%AF%B5%E7%89%A9%E7%94%A8%E8%97%A5%E6%8F%90%E9%86%92%E8%88%87%E8%83%B0%E5%B3%B6%E7%B4%A0/id6826560376", "platform": "App Store", "date": "2026-11-17", "note": "", "desc": "", "tier": "direct"}, {"name": "寵寵欲動", "url": "https://apps.apple.com/tw/app/%E5%AF%B5%E5%AF%B5%E6%AC%B2%E5%8B%95/id6833570274", "platform": "App Store", "date": "2026-11-15", "note": "", "desc": "", "tier": "direct"}, {"name": "狗狗癲癇發作紀錄：發作計時器", "url": "https://apps.apple.com/tw/app/%E7%8B%97%E7%8B%97%E7%99%B2%E7%99%87%E7%99%BC%E4%BD%9C%E7%B4%80%E9%8C%84-%E7%99%BC%E4%BD%9C%E8%A8%88%E6%99%82%E5%99%A8/id6822308036", "platform": "App Store", "date": "2026-11-10", "note": "", "desc": "", "tier": "direct"}, {"name": "Perfect Pet: Dog Symptom Check", "url": "https://play.google.com/store/apps/details?id=com.felcana.perfectpet", "platform": "Google Play", "date": "2026-11-10", "note": "", "desc": "", "tier": "direct"}, {"name": "ANMLVR — Pet Health & Meds", "url": "https://apps.apple.com/us/app/anmlvr-pet-health-meds/id6790662440", "platform": "App Store", "date": "2026-11-08", "note": "", "desc": "", "tier": "direct"}, {"name": "伴獸筆記", "url": "https://www.dcard.tw/f/pet/p/262411437", "platform": "網站", "date": "2026-11-06", "note": "Dcard 2026-11-06 發文，Google Play 封閉測試中", "desc": "所有狀況排成一條時間線給醫生看", "tier": "direct"}, {"name": "Little Paws: Pet Journal", "url": "https://apps.apple.com/us/app/little-paws-pet-journal/id6822516922", "platform": "App Store", "date": "2026-11-06", "note": "", "desc": "", "tier": "direct"}, {"name": "Pawgnosis", "url": "https://apps.apple.com/us/app/pawgnosis/id6795320329", "platform": "App Store", "date": "2026-11-06", "note": "", "desc": "", "tier": "direct"}, {"name": "Pet Clinic Log", "url": "https://apps.apple.com/tw/app/pet-clinic-log/id6825746367", "platform": "App Store", "date": "2026-11-04", "note": "", "desc": "", "tier": "direct"}, {"name": "Marumo：寵物紀錄・毛孩健康", "url": "https://apps.apple.com/tw/app/marumo-%E5%AF%B5%E7%89%A9%E7%B4%80%E9%8C%84-%E6%AF%9B%E5%AD%A9%E5%81%A5%E5%BA%B7/id6818045798", "platform": "App Store", "date": "2026-10-30", "note": "", "desc": "", "tier": "direct"}, {"name": "PetCare: Vet Pet Reminders", "url": "https://play.google.com/store/apps/details?id=com.gvwwebstudio.petcare", "platform": "Google Play", "date": "2026-10-29", "note": "", "desc": "", "tier": "direct"}, {"name": "Critter Chart: Pet Health Log", "url": "https://apps.apple.com/us/app/critter-chart-pet-health-log/id6818260801", "platform": "App Store", "date": "2026-10-20", "note": "", "desc": "", "tier": "direct"}, {"name": "Felivo: Cat Health Tracker", "url": "https://apps.apple.com/us/app/felivo-cat-health-tracker/id6812276993", "platform": "App Store", "date": "2026-10-19", "note": "", "desc": "", "tier": "direct"}, {"name": "Petrik - Pet Health Tracker", "url": "https://apps.apple.com/us/app/petrik-pet-health-tracker/id6815270007", "platform": "App Store", "date": "2026-10-15", "note": "", "desc": "", "tier": "direct"}, {"name": "Snout - 寵物健康日誌", "url": "https://apps.apple.com/tw/app/snout-%E5%AF%B5%E7%89%A9%E5%81%A5%E5%BA%B7%E6%97%A5%E8%AA%8C/id6819991406", "platform": "App Store", "date": "2026-10-14", "note": "", "desc": "", "tier": "direct"}, {"name": "Purrlog", "url": "https://play.google.com/store/apps/details?id=com.aion.pawpulse", "platform": "Google Play", "date": "2026-10-13", "note": "", "desc": "", "tier": "direct"}, {"name": "PetHubble: Pet Health Records", "url": "https://apps.apple.com/us/app/pethubble-pet-health-records/id6808660462", "platform": "App Store", "date": "2026-10-11", "note": "", "desc": "", "tier": "direct"}, {"name": "Chronicat: 貓咪健康管理", "url": "https://apps.apple.com/tw/app/chronicat-%E8%B2%93%E5%92%AA%E5%81%A5%E5%BA%B7%E7%AE%A1%E7%90%86/id6816118706", "platform": "App Store", "date": "2026-10-10", "note": "", "desc": "", "tier": "direct"}, {"name": "WagNote: Pet Health & Meds", "url": "https://apps.apple.com/us/app/wagnote-pet-health-meds/id6783609217", "platform": "App Store", "date": "2026-10-09", "note": "", "desc": "", "tier": "direct"}, {"name": "TailStory", "url": "https://tailstory-app.com/en/", "platform": "網站", "date": "2026-09-24", "note": "Hacker News 2026-09-24，荷蘭、奧地利", "desc": "照片判斷急不急，一頁急診卡", "tier": "direct"}, {"name": "Hau. Dog Health Tracker", "url": "https://apps.apple.com/us/app/hau-dog-health-tracker/id6797011878", "platform": "App Store", "date": "2026-09-17", "note": "", "desc": "", "tier": "direct"}], "adjacent": [{"name": "WarmPaw：毛孩餵藥與照護提醒", "url": "https://apps.apple.com/tw/app/warmpaw-%E6%AF%9B%E5%AD%A9%E9%A4%B5%E8%97%A5%E8%88%87%E7%85%A7%E8%AD%B7%E6%8F%90%E9%86%92/id6845440731", "platform": "App Store", "date": "2026-12-10", "note": "", "desc": "", "tier": "adjacent"}, {"name": "Patiko - 所有寵物的健康紀錄", "url": "https://apps.apple.com/tw/app/patiko-%E6%89%80%E6%9C%89%E5%AF%B5%E7%89%A9%E7%9A%84%E5%81%A5%E5%BA%B7%E7%B4%80%E9%8C%84/id6843747346", "platform": "App Store", "date": "2026-12-08", "note": "", "desc": "", "tier": "adjacent"}, {"name": "寵物照護：健康與行程", "url": "https://play.google.com/store/apps/details?id=pl.netigen.pet.care", "platform": "Google Play", "date": "2026-12-04", "note": "", "desc": "", "tier": "adjacent"}, {"name": "iUPet：毛孩健康管理與AI助手", "url": "https://apps.apple.com/tw/app/iupet-%E6%AF%9B%E5%AD%A9%E5%81%A5%E5%BA%B7%E7%AE%A1%E7%90%86%E8%88%87ai%E5%8A%A9%E6%89%8B/id6841246883", "platform": "App Store", "date": "2026-12-03", "note": "", "desc": "", "tier": "adjacent"}, {"name": "APOUL Uchinoko – 寵物生活手帳", "url": "https://apps.apple.com/tw/app/apoul-uchinoko-%E5%AF%B5%E7%89%A9%E7%94%9F%E6%B4%BB%E6%89%8B%E5%B8%B3/id6842048394", "platform": "App Store", "date": "2026-12-03", "note": "", "desc": "", "tier": "adjacent"}, {"name": "Cat Health Companion", "url": "https://play.google.com/store/apps/details?id=com.mingharaya.cathealthcompanion", "platform": "Google Play", "date": "2026-12-03", "note": "", "desc": "", "tier": "adjacent"}, {"name": "Baby Pet 寵物日誌", "url": "https://apps.apple.com/tw/app/baby-pet-%E5%AF%B5%E7%89%A9%E6%97%A5%E8%AA%8C/id6841886656", "platform": "App Store", "date": "2026-12-02", "note": "", "desc": "", "tier": "adjacent"}, {"name": "寵物手帳 - 狗狗貓咪健康紀錄", "url": "https://apps.apple.com/tw/app/%E5%AF%B5%E7%89%A9%E6%89%8B%E5%B8%B3-%E7%8B%97%E7%8B%97%E8%B2%93%E5%92%AA%E5%81%A5%E5%BA%B7%E7%B4%80%E9%8C%84/id6841932827", "platform": "App Store", "date": "2026-12-02", "note": "", "desc": "", "tier": "adjacent"}, {"name": "寵物健康紀錄-貓狗疫苗驅蟲獸醫提醒體重餵食散步日誌檔案", "url": "https://apps.apple.com/tw/app/%E5%AF%B5%E7%89%A9%E5%81%A5%E5%BA%B7%E7%B4%80%E9%8C%84-%E8%B2%93%E7%8B%97%E7%96%AB%E8%8B%97%E9%A9%85%E8%9F%B2%E7%8D%B8%E9%86%AB%E6%8F%90%E9%86%92%E9%AB%94%E9%87%8D%E9%A4%B5%E9%A3%9F%E6%95%A3%E6%AD%A5%E6%97%A5%E8%AA%8C%E6%AA%94%E6%A1%88/id6759997190", "platform": "App Store", "date": "2026-12-01", "note": "", "desc": "", "tier": "adjacent"}, {"name": "Nimalo – 寵物健康紀錄", "url": "https://apps.apple.com/tw/app/nimalo-%E5%AF%B5%E7%89%A9%E5%81%A5%E5%BA%B7%E7%B4%80%E9%8C%84/id6837642052", "platform": "App Store", "date": "2026-11-30", "note": "", "desc": "", "tier": "adjacent"}, {"name": "Pawmetry: Pet Health Record", "url": "https://apps.apple.com/us/app/pawmetry-pet-health-record/id6811870706", "platform": "App Store", "date": "2026-11-30", "note": "", "desc": "", "tier": "adjacent"}, {"name": "Tumble: Cat & Dog Care", "url": "https://apps.apple.com/us/app/tumble-cat-dog-care/id6832393216", "platform": "App Store", "date": "2026-11-30", "note": "", "desc": "", "tier": "adjacent"}, {"name": "Doggio: Puppy & Dog Training", "url": "https://apps.apple.com/us/app/doggio-puppy-dog-training/id6839225465", "platform": "App Store", "date": "2026-11-29", "note": "", "desc": "", "tier": "adjacent"}, {"name": "毛孩用藥提醒：狗狗貓咪餵藥紀錄", "url": "https://apps.apple.com/tw/app/%E6%AF%9B%E5%AD%A9%E7%94%A8%E8%97%A5%E6%8F%90%E9%86%92-%E7%8B%97%E7%8B%97%E8%B2%93%E5%92%AA%E9%A4%B5%E8%97%A5%E7%B4%80%E9%8C%84/id6838208819", "platform": "App Store", "date": "2026-11-26", "note": "", "desc": "", "tier": "adjacent"}, {"name": "Siroo: 寵物照護", "url": "https://apps.apple.com/tw/app/siroo-%E5%AF%B5%E7%89%A9%E7%85%A7%E8%AD%B7/id6819180155", "platform": "App Store", "date": "2026-11-25", "note": "", "desc": "", "tier": "adjacent"}, {"name": "VetDiary: AI 寵物健康管家", "url": "https://play.google.com/store/apps/details?id=com.scarletstudio.vetbuddy", "platform": "Google Play", "date": "2026-11-25", "note": "", "desc": "", "tier": "adjacent"}, {"name": "PetIT - 動物醫院費用・健康管理", "url": "https://apps.apple.com/tw/app/petit-%E5%8B%95%E7%89%A9%E9%86%AB%E9%99%A2%E8%B2%BB%E7%94%A8-%E5%81%A5%E5%BA%B7%E7%AE%A1%E7%90%86/id6811882485", "platform": "App Store", "date": "2026-11-24", "note": "", "desc": "", "tier": "adjacent"}, {"name": "PetAI 毛孩日誌", "url": "https://apps.apple.com/tw/app/petai-%E6%AF%9B%E5%AD%A9%E6%97%A5%E8%AA%8C/id6833007479", "platform": "App Store", "date": "2026-11-24", "note": "", "desc": "", "tier": "adjacent"}, {"name": "Cuspart Pets：寵物健康與照護", "url": "https://apps.apple.com/tw/app/cuspart-pets-%E5%AF%B5%E7%89%A9%E5%81%A5%E5%BA%B7%E8%88%87%E7%85%A7%E8%AD%B7/id6821279399", "platform": "App Store", "date": "2026-11-23", "note": "", "desc": "", "tier": "adjacent"}, {"name": "WhiskerWell：貓咪用藥與照護", "url": "https://apps.apple.com/tw/app/whiskerwell-%E8%B2%93%E5%92%AA%E7%94%A8%E8%97%A5%E8%88%87%E7%85%A7%E8%AD%B7/id6826787982", "platform": "App Store", "date": "2026-11-23", "note": "", "desc": "", "tier": "adjacent"}, {"name": "Tailwell：寵物健康管家", "url": "https://apps.apple.com/tw/app/tailwell-%E5%AF%B5%E7%89%A9%E5%81%A5%E5%BA%B7%E7%AE%A1%E5%AE%B6/id6826307652", "platform": "App Store", "date": "2026-11-21", "note": "", "desc": "", "tier": "adjacent"}, {"name": "宝贝手账", "url": "https://apps.apple.com/tw/app/%E5%AE%9D%E8%B4%9D%E6%89%8B%E8%B4%A6/id6835144526", "platform": "App Store", "date": "2026-11-19", "note": "", "desc": "", "tier": "adjacent"}, {"name": "PawSafe 毛孩食安毒物秒查", "url": "https://play.google.com/store/apps/details?id=com.open5588.pawguard", "platform": "Google Play", "date": "2026-11-19", "note": "", "desc": "", "tier": "adjacent"}, {"name": "PetPal 寵物日記", "url": "https://apps.apple.com/tw/app/petpal-%E5%AF%B5%E7%89%A9%E6%97%A5%E8%A8%98/id6835049340", "platform": "App Store", "date": "2026-11-18", "note": "", "desc": "", "tier": "adjacent"}, {"name": "家照手帳－寶寶、長輩、毛孩照顧紀錄", "url": "https://apps.apple.com/tw/app/%E5%AE%B6%E7%85%A7%E6%89%8B%E5%B8%B3-%E5%AF%B6%E5%AF%B6-%E9%95%B7%E8%BC%A9-%E6%AF%9B%E5%AD%A9%E7%85%A7%E9%A1%A7%E7%B4%80%E9%8C%84/id6829370320", "platform": "App Store", "date": "2026-11-17", "note": "", "desc": "", "tier": "adjacent"}, {"name": "inumemo：狗狗照顧記錄・家人共享", "url": "https://apps.apple.com/tw/app/inumemo-%E7%8B%97%E7%8B%97%E7%85%A7%E9%A1%A7%E8%A8%98%E9%8C%84-%E5%AE%B6%E4%BA%BA%E5%85%B1%E4%BA%AB/id6821187237", "platform": "App Store", "date": "2026-11-16", "note": "", "desc": "", "tier": "adjacent"}, {"name": "Wanko Diary - 狗狗成長日記", "url": "https://apps.apple.com/tw/app/wanko-diary-%E7%8B%97%E7%8B%97%E6%88%90%E9%95%B7%E6%97%A5%E8%A8%98/id6804397207", "platform": "App Store", "date": "2026-11-16", "note": "", "desc": "", "tier": "adjacent"}, {"name": "寵備忘：寵物日常與病歷記錄", "url": "https://apps.apple.com/tw/app/%E5%AF%B5%E5%82%99%E5%BF%98-%E5%AF%B5%E7%89%A9%E6%97%A5%E5%B8%B8%E8%88%87%E7%97%85%E6%AD%B7%E8%A8%98%E9%8C%84/id6833728093", "platform": "App Store", "date": "2026-11-13", "note": "", "desc": "", "tier": "adjacent"}, {"name": "PetDiary 寵物日記", "url": "https://apps.apple.com/tw/app/petdiary-%E5%AF%B5%E7%89%A9%E6%97%A5%E8%A8%98/id6832864916", "platform": "App Store", "date": "2026-11-12", "note": "", "desc": "", "tier": "adjacent"}, {"name": "毛孩日記 - 寵物健康與回憶", "url": "https://apps.apple.com/tw/app/%E6%AF%9B%E5%AD%A9%E6%97%A5%E8%A8%98-%E5%AF%B5%E7%89%A9%E5%81%A5%E5%BA%B7%E8%88%87%E5%9B%9E%E6%86%B6/id6822142294", "platform": "App Store", "date": "2026-11-12", "note": "", "desc": "", "tier": "adjacent"}, {"name": "Petality 寵健通", "url": "https://apps.apple.com/tw/app/petality-%E5%AF%B5%E5%81%A5%E9%80%9A/id6819650295", "platform": "App Store", "date": "2026-11-12", "note": "", "desc": "", "tier": "adjacent"}, {"name": "毛孩時光 - 寵物健康與成長日記", "url": "https://apps.apple.com/tw/app/%E6%AF%9B%E5%AD%A9%E6%99%82%E5%85%89-%E5%AF%B5%E7%89%A9%E5%81%A5%E5%BA%B7%E8%88%87%E6%88%90%E9%95%B7%E6%97%A5%E8%A8%98/id6832856119", "platform": "App Store", "date": "2026-11-10", "note": "", "desc": "", "tier": "adjacent"}, {"name": "PawLog: Pet Health & Care", "url": "https://apps.apple.com/us/app/pawlog-pet-health-care/id6825619717", "platform": "App Store", "date": "2026-11-10", "note": "", "desc": "", "tier": "adjacent"}, {"name": "毛孩健康手帳 - 寵物紀錄與預約", "url": "https://apps.apple.com/tw/app/%E6%AF%9B%E5%AD%A9%E5%81%A5%E5%BA%B7%E6%89%8B%E5%B8%B3-%E5%AF%B5%E7%89%A9%E7%B4%80%E9%8C%84%E8%88%87%E9%A0%90%E7%B4%84/id6823438750", "platform": "App Store", "date": "2026-11-09", "note": "", "desc": "", "tier": "adjacent"}, {"name": "遛狗記錄與狗狗照護: Kibbleday", "url": "https://apps.apple.com/tw/app/%E9%81%9B%E7%8B%97%E8%A8%98%E9%8C%84%E8%88%87%E7%8B%97%E7%8B%97%E7%85%A7%E8%AD%B7-kibbleday/id6827207249", "platform": "App Store", "date": "2026-11-07", "note": "", "desc": "", "tier": "adjacent"}, {"name": "寵物健康護照", "url": "https://apps.apple.com/tw/app/%E5%AF%B5%E7%89%A9%E5%81%A5%E5%BA%B7%E8%AD%B7%E7%85%A7/id6825632492", "platform": "App Store", "date": "2026-11-03", "note": "", "desc": "", "tier": "adjacent"}, {"name": "Xensorio", "url": "https://apps.apple.com/tw/app/xensorio/id6811805215", "platform": "App Store", "date": "2026-11-03", "note": "", "desc": "", "tier": "adjacent"}, {"name": "Isshoni 寵物陪伴日記", "url": "https://apps.apple.com/tw/app/isshoni-%E5%AF%B5%E7%89%A9%E9%99%AA%E4%BC%B4%E6%97%A5%E8%A8%98/id6823990016", "platform": "App Store", "date": "2026-11-02", "note": "", "desc": "", "tier": "adjacent"}, {"name": "Faunora – 寵物健康手冊", "url": "https://apps.apple.com/tw/app/faunora-%E5%AF%B5%E7%89%A9%E5%81%A5%E5%BA%B7%E6%89%8B%E5%86%8A/id6819848565", "platform": "App Store", "date": "2026-10-28", "note": "", "desc": "", "tier": "adjacent"}, {"name": "寵物日記 Pro - 貓狗健康管理·疫苗驅蟲提醒·體重記錄", "url": "https://play.google.com/store/apps/details?id=biz.cloudex.android.pet_diary_pro", "platform": "Google Play", "date": "2026-10-27", "note": "", "desc": "", "tier": "adjacent"}, {"name": "Tasma: 寵物健康紀錄・毛孩疫苗提醒", "url": "https://apps.apple.com/tw/app/tasma-%E5%AF%B5%E7%89%A9%E5%81%A5%E5%BA%B7%E7%B4%80%E9%8C%84-%E6%AF%9B%E5%AD%A9%E7%96%AB%E8%8B%97%E6%8F%90%E9%86%92/id6819379170", "platform": "App Store", "date": "2026-10-21", "note": "", "desc": "", "tier": "adjacent"}, {"name": "家有宠", "url": "https://apps.apple.com/tw/app/%E5%AE%B6%E6%9C%89%E5%AE%A0/id6819747891", "platform": "App Store", "date": "2026-10-15", "note": "", "desc": "", "tier": "adjacent"}, {"name": "肉球日誌 - 狗貓照護全家共享記錄", "url": "https://apps.apple.com/tw/app/%E8%82%89%E7%90%83%E6%97%A5%E8%AA%8C-%E7%8B%97%E8%B2%93%E7%85%A7%E8%AD%B7%E5%85%A8%E5%AE%B6%E5%85%B1%E4%BA%AB%E8%A8%98%E9%8C%84/id6818066675", "platform": "App Store", "date": "2026-10-10", "note": "", "desc": "", "tier": "adjacent"}, {"name": "boOop! - Pet Health Tracker", "url": "https://apps.apple.com/us/app/booop-pet-health-tracker/id6813890251", "platform": "App Store", "date": "2026-10-09", "note": "", "desc": "", "tier": "adjacent"}, {"name": "Pawround－遛狗紀錄與寵物照護", "url": "https://apps.apple.com/tw/app/pawround-%E9%81%9B%E7%8B%97%E7%B4%80%E9%8C%84%E8%88%87%E5%AF%B5%E7%89%A9%E7%85%A7%E8%AD%B7/id6810029734", "platform": "App Store", "date": "2026-10-08", "note": "", "desc": "", "tier": "adjacent"}, {"name": "Tabetakun: 寵物飲食紀錄", "url": "https://apps.apple.com/tw/app/tabetakun-%E5%AF%B5%E7%89%A9%E9%A3%B2%E9%A3%9F%E7%B4%80%E9%8C%84/id6818938934", "platform": "App Store", "date": "2026-10-08", "note": "", "desc": "", "tier": "adjacent"}, {"name": "PetNota－寵物日記與健康紀錄", "url": "https://play.google.com/store/apps/details?id=com.petnota", "platform": "Google Play", "date": "2026-10-07", "note": "", "desc": "", "tier": "adjacent"}, {"name": "PetPoopoo - Dog & Cat Poop Log", "url": "https://apps.apple.com/us/app/petpoopoo-dog-cat-poop-log/id6802986280", "platform": "App Store", "date": "2026-10-02", "note": "", "desc": "", "tier": "adjacent"}, {"name": "毛孩一家：寵物健康紀錄與食譜", "url": "https://apps.apple.com/tw/app/%E6%AF%9B%E5%AD%A9%E4%B8%80%E5%AE%B6-%E5%AF%B5%E7%89%A9%E5%81%A5%E5%BA%B7%E7%B4%80%E9%8C%84%E8%88%87%E9%A3%9F%E8%AD%9C/id6815531128", "platform": "App Store", "date": "2026-09-30", "note": "", "desc": "", "tier": "adjacent"}, {"name": "wanote - Dog Health Record", "url": "https://apps.apple.com/us/app/wanote-dog-health-record/id6802021501", "platform": "App Store", "date": "2026-09-24", "note": "", "desc": "", "tier": "adjacent"}, {"name": "PocketPup: Dog Care Tracker", "url": "https://apps.apple.com/us/app/pocketpup-dog-care-tracker/id6810390599", "platform": "App Store", "date": "2026-09-24", "note": "", "desc": "", "tier": "adjacent"}], "team": [{"name": "Vigil Pet", "url": "https://www.vigilpet.com/", "infoHtml": "慢性病寵物：飼主記症狀、用藥、照片，看診前 AI 摘要給獸醫，另有獸醫端後台。美國公司，<a href=\"https://www.vigilpet.com/pilot?src=home\" target=\"_blank\" rel=\"noopener\">試點頁<\/a>寫已有診所試點。公開日期沒查到"}, {"name": "PetNote", "url": "", "infoHtml": "沒找到剛好叫這個名字的產品；最接近的是 <a href=\"https://petnote-plus.com/app/en/lp/\" target=\"_blank\" rel=\"noopener\">PetnotePlus<\/a>（Google Play 2021-02-25 上架）"}, {"name": "PicPet", "url": "https://speedrun.a16z.com/companies/picpet", "infoHtml": "用照片餵虛擬寵物的社交 App，不是寵物健康產品"}]}];
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+const link = (n, u) => u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>` : esc(n);
+let run = RUNS[0], tier = "all";
+
+function match(item, q) {
+  if (!q) return true;
+  return Object.values(item).join(" ").toLowerCase().includes(q);
+}
+
+function render() {
+  const q = $("q").value.trim().toLowerCase();
+  $("sub").textContent = `更新：${run.date}　範圍：${run.since} 之後上架或公開的產品`;
+  const nDirect = run.top.length + run.direct.length;
+  $("stats").innerHTML =
+    `<div class="stat"><b>${nDirect}</b><span>直接對手</span></div>` +
+    `<div class="stat adj"><b>${run.adjacent.length}</b><span>沾到邊</span></div>` +
+    `<div class="stat adj"><b>${nDirect + run.adjacent.length}</b><span>新產品合計</span></div>`;
+
+  const top = run.top.filter(x => match(x, q));
+  $("top").innerHTML = top.map(x => `
+    <article class="card">
+      <div class="card-head"><div class="rank">${x.rank}</div>
+        <div><h3>${link(x.name, x.url)}</h3><div class="tags"><span class="tag p">${esc(x.platform)}</span></div></div></div>
+      <dl>
+        <div><dt>做什麼</dt><dd>${md(x.what)}</dd></div>
+        <div><dt>哪裡像我們</dt><dd>${md(x.similar)}</dd></div>
+        <div><dt>跟我們不同</dt><dd>${md(x.diff)}</dd></div>
+      </dl>
+      <div class="meta">
+        <div><span>上架</span>${md(x.launch)}</div>
+        <div><span>中文介面</span>${md(x.zh)}</div>
+        <div><span>評分數</span>${md(x.ratings)}</div>
+      </div>
+    </article>`).join("");
+
+  const row = (x, withDesc) => `<tr><td>${link(x.name, x.url)}</td><td class="hide-sm">${esc(x.platform)}</td>` +
+    `<td class="date">${esc(x.date || "—")}</td>` +
+    (withDesc ? `<td class="hide-sm note">${esc([x.note, x.desc].filter(Boolean).join("；"))}</td>` : "") + `</tr>`;
+  const direct = run.direct.filter(x => match(x, q));
+  const adjacent = run.adjacent.filter(x => match(x, q));
+  const team = run.team.filter(x => match(x, q));
+  $("direct").innerHTML = direct.map(x => row(x, true)).join("");
+  $("adjacent").innerHTML = adjacent.map(x => row(x, false)).join("");
+  $("team").innerHTML = team.map(x => `<tr><td>${link(x.name, x.url)}</td><td>${x.infoHtml}</td></tr>`).join("");
+
+  $("c-top").textContent = top.length;
+  $("c-direct").textContent = direct.length;
+  $("c-adjacent").textContent = adjacent.length;
+  $("sec-top").hidden = tier === "adjacent" || !top.length;
+  $("sec-direct").hidden = tier === "adjacent" || !direct.length;
+  $("sec-adjacent").hidden = tier === "direct" || !adjacent.length;
+  $("sec-team").hidden = tier !== "all" || !team.length;
+  $("none").hidden = ["sec-top","sec-direct","sec-adjacent","sec-team"].some(id => !$(id).hidden);
+}
+
+if (RUNS.length > 1) {
+  $("run-wrap").hidden = false;
+  $("run").innerHTML = RUNS.map((r, i) => `<option value="${i}">${esc(r.date)}</option>`).join("");
+  $("run").onchange = e => { run = RUNS[+e.target.value]; render(); };
+}
+$("q").oninput = render;
+document.querySelectorAll(".seg button").forEach(b => b.onclick = () => {
+  tier = b.dataset.tier;
+  document.querySelectorAll(".seg button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  render();
+});
+render();
+</script>
+</body>
+</html>
